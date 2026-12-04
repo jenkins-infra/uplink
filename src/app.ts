@@ -172,7 +172,7 @@ if (!process.env.JWT_SECRET) {
   logger.warn('JWT_SECRET is not set — tokens are signed with the insecure default from config/default.json. Set JWT_SECRET in the environment for any non-development deployment.');
 }
 if (!process.env.CLIENT_SECRET) {
-  logger.warn('CLIENT_SECRET is not set — using the GitHub OAuth client secret from config/default.json. Set CLIENT_SECRET in the environment for any non-development deployment.');
+  logger.warn('CLIENT_SECRET is not set — using the GitHub OAuth client secret from config/${NODE_ENV}.json. Set CLIENT_SECRET in the environment for any non-development deployment.');
 }
 /*
  * The configuration object is shared with node-config: copy the sections we
