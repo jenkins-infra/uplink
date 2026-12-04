@@ -1,0 +1,11 @@
+{
+  "authentication": {
+    "oauth": {
+      "github": {
+        "key": "72bd7848c64951dded52",
+        "secret": "60a8dc07b6391bff756d4eab3b84a520ee87becc",
+        "scope": []
+      }
+    }
+  }
+}
