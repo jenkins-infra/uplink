@@ -5,16 +5,11 @@ import { Sequelize } from 'sequelize';
 const env = process.env.NODE_ENV || 'development';
 const config = require(__dirname + '/../../config/database')[env];
 
-const db : any = {};
+const db: any = {};
 const sequelize = new Sequelize(config.url, {
   logging: !!process.env.DB_TRACING,
-  dialect: 'postgres',
-  dialectOptions: {
-    ssl: {
-      require: true,
-      rejectUnauthorized: env === 'production' ? true : false
-    }
-  },
+  dialect: config.dialect,
+  dialectOptions: config.dialectOptions,
   pool: {
     max: 10,
     min: 1,

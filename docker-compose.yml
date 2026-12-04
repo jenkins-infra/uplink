@@ -20,6 +20,8 @@ services:
       timeout: 60s
       retries: 5
       start_period: 80s
+    ports:
+      - 5432:5432
 
   uplink:
     build:

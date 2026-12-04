@@ -2,7 +2,10 @@
   "host": "localhost",
   "port": 3030,
   "public": "./public/",
-  "postgres": "postgres://postgres:jenkinsuplink@db:5432/uplink_development",
+  "postgres": {
+    "url": "postgres://postgres:jenkinsuplink@db:5432/uplink_development",
+    "useTLS": false
+  },
   "authentication": {
     "secret": "a poorly formed development secret",
     "cookie": {
@@ -22,7 +25,7 @@
       "header": {
         "typ": "access"
       },
-      "audience": "https://uplink.jenkins.io",
+      "audience": "http://localhost:3030",
       "algorithm": "HS256",
       "expiresIn": "1d"
     },

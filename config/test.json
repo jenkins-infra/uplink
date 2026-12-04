@@ -2,7 +2,10 @@
   "host": "localhost",
   "port": 3030,
   "public": "./public/",
-  "postgres": "postgres://postgres:jenkinsuplink@db:5432/uplink_development",
+  "postgres": {
+    "url": "postgres://postgres:jenkinsuplink@db:5432/uplink_development",
+    "useTLS": false
+  },
   "paginate": {
     "default": 10,
     "max": 50
