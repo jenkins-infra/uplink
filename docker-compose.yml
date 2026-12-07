@@ -20,17 +20,23 @@ services:
       timeout: 60s
       retries: 5
       start_period: 80s
+    ports:
+      - 5432:5432
 
   uplink:
     build:
       context: ./
     env_file:
-      # .gitignored: you have to set it up yourself
+      # .gitignored: you have to set it up yourself if needed
       - path: ./.secrets.env
         required: false
+    volumes:
+      - ./config/development.json:/srv/uplink/config/development.json:ro # Allows to verify that config/${NODE_ENV}.json is merged with config/default.json
     environment:
       - DB_TRACING=true
-      - NODE_ENV
+      - DB_CONNECTION_STRING=postgres://postgres:jenkinsuplink@db:5432/uplink_development
+      - DB_USE_TLS=false
+      - NODE_ENV=development # Allows to verify that config/${NODE_ENV}.json is merged with config/default.json
     ports:
       - 3030:3030
     depends_on:
