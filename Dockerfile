@@ -1,5 +1,4 @@
-ARG NODEJS_VERSION=24.23.0
-FROM node:{NODEJS_VERSION} AS builder
+FROM node:24.23.0 AS builder
 
 RUN npm version
 
@@ -14,7 +13,7 @@ COPY . ${APP_DIR}
 RUN npm run build
 
 # Doing a multi-stage build to only deploy required content
-FROM node:{NODEJS_VERSION} AS app
+FROM node:24.23.0 AS app
 
 ARG APP_DIR=/srv/uplink
 WORKDIR ${APP_DIR}
