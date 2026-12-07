@@ -54,7 +54,7 @@
     "passport-github": "^1.1.0",
     "pg": "^8.16.0",
     "pg-query-stream": "^4.10.0",
-    "pug": "^2.0.4",
+    "pug": "^3.0.3",
     "sequelize": "^6.37.8",
     "serve-favicon": "^2.5.0",
     "tslib": "^2.8.1",
