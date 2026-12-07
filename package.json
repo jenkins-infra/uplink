@@ -49,7 +49,7 @@
     "event-stream": "^3.3.4",
     "feathers-memory": "^4.1.0",
     "feathers-sequelize": "^8.0.0",
-    "helmet": "^3.13.0",
+    "helmet": "^3.23.3",
     "jsonstream": "^1.0.3",
     "passport-github": "^1.1.0",
     "pg": "^8.16.0",
