@@ -28,7 +28,7 @@ pipeline {
                 buildDockerAndPublishImage('uplink', [
                     targetplatforms: 'linux/arm64',
                     publishToPrivateAzureRegistry: true,
-                    disablePublication: !infra.isInfra(),
+                    disablePublication: !infra.isInfraCiController(),
                 ])
             }
         }
