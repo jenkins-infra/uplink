@@ -7,6 +7,8 @@ import { authenticate } from '@feathersjs/express';
 import { Forbidden } from '@feathersjs/errors';
 import cookieParser from 'cookie-parser';
 
+import { dashboardLink } from '../dashboard-links';
+
 export default (app) => {
   app.get('/dashboard',
     cookieParser(),
@@ -37,6 +39,7 @@ export default (app) => {
             events: result,
             user: user,
             query: req.query,
+            link: (changes) => dashboardLink(req.query, changes),
             isAdmin: isAdmin,
             grants: grants,
             types: types,
