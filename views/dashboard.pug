@@ -50,23 +50,23 @@ html(lang="en")
               a(href='/dashboard', title='Reset the filter query').
                 Reset query
             li.list-inline-item
-              a(href='?id[$lt]=' + events[events.length - 1].id, title='View the next page of results').
+              a(href=link({ id: { $lt: events[events.length - 1].id } }), title='View the next page of results').
                 Next
         h3 Browse
         table.table-dark.table.table-striped.table-borderd.table-hover
           tr
             th(scope='col').text-center ID &nbsp;
               strong
-                a(href='?$sort[id]=-1').text-light ▲
-                a(href='?$sort[id]=1').text-light ▼
+                a(href=link({ $sort: { id: -1 } })).text-light ▲
+                a(href=link({ $sort: { id: 1 } })).text-light ▼
             th(scope='col').text-center Date &nbsp;
               strong
-                a(href='?$sort[createdAt]=-1').text-light ▲
-                a(href='?$sort[createdAt]=1').text-light ▼
+                a(href=link({ $sort: { createdAt: -1 } })).text-light ▲
+                a(href=link({ $sort: { createdAt: 1 } })).text-light ▼
             th(scope='col').text-center Correlator &nbsp;
               strong
-                a(href='?$sort[correlator]=-1').text-light ▲
-                a(href='?$sort[correlator]=1').text-light ▼
+                a(href=link({ $sort: { correlator: -1 } })).text-light ▲
+                a(href=link({ $sort: { correlator: 1 } })).text-light ▼
             th(scope='col').text-center Type &nbsp;
               if types.length > 0
                 select(id='type-nav', name='types', onchange='navigateToType()')
@@ -81,9 +81,9 @@ html(lang="en")
               td.text-center.
                 #{e.createdAt.toISOString()}
               td.text-center
-                a(href='?correlator=' + e.correlator) #{e.correlator}
+                a(href=link({ correlator: e.correlator })) #{e.correlator}
               td.text-center
-                a(href='?type=' + e.type) #{e.type}
+                a(href=link({ type: e.type })) #{e.type}
               td.text-center
                 textarea(cols=80, rows=4, readonly=true).
                   #{JSON.stringify(e.payload)}
